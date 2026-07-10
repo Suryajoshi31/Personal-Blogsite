@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../utils/api";
 
 const categories = [
   {
@@ -36,7 +37,7 @@ const Navbar = () => {
   const initials = user?.name
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "U";
-  const avatarUrl = user?.avatar ? `http://localhost:5000${user.avatar}` : null;
+  const avatarUrl = user?.avatar ? `${API_BASE_URL}${user.avatar}` : null;
 
   // Close user menu when clicking outside
   useEffect(() => {

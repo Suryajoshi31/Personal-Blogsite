@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 // ─────────────────────────────────────────────
 app.use(cors({
-  origin: ["http://localhost:5173", "http://localhost:5174"],
+  origin: process.env.NODE_ENV === "production" ? true : ["http://localhost:5173", "http://localhost:5174"],
   credentials: true,
 }));
 
@@ -57,7 +57,11 @@ app.use((err, req, res, next) => {
 // ─────────────────────────────────────────────
 // Start server
 // ─────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`\n🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📦 Environment: ${process.env.NODE_ENV || "development"}\n`);
-});
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 Server running on http://localhost:${PORT}`);
+    console.log(`📦 Environment: ${process.env.NODE_ENV || "development"}\n`);
+  });
+}
+
+module.exports = app;

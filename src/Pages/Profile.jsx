@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import BlogCard from "../Components/BlogCard";
 import { useAuth } from "../context/AuthContext";
-import api from "../utils/api";
+import { API_BASE_URL } from "../utils/api";
+import api, { API_BASE_URL } from "../utils/api";
 
 const CATEGORIES = ["Technology", "Lifestyle", "Travel", "Health", "Sports", "Politics"];
 
@@ -11,7 +12,7 @@ const CATEGORIES = ["Technology", "Lifestyle", "Travel", "Health", "Sports", "Po
 const EditProfileModal = ({ user, onClose, onSave }) => {
   const [name, setName] = useState(user?.name || "");
   const [bio, setBio] = useState(user?.bio || "");
-  const [preview, setPreview] = useState(user?.avatar ? `http://localhost:5000${user.avatar}` : null);
+  const [preview, setPreview] = useState(user?.avatar ? `${API_BASE_URL}${user.avatar}` : null);
   const [avatarFile, setAvatarFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -228,7 +229,7 @@ const Profile = () => {
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "U";
 
-  const avatarUrl = user?.avatar ? `http://localhost:5000${user.avatar}` : null;
+  const avatarUrl = user?.avatar ? `${API_BASE_URL}${user.avatar}` : null;
 
   const joinDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-US", {

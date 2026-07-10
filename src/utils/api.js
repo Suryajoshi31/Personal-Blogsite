@@ -1,10 +1,12 @@
 import axios from "axios";
 
+export const API_BASE_URL = import.meta.env.PROD ? "" : "http://localhost:5000";
+
 // ─────────────────────────────────────────────
 // Axios instance pointing to the backend API
 // ─────────────────────────────────────────────
 const api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

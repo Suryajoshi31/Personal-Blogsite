@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import api from "../utils/api";
+import { API_BASE_URL } from "../utils/api";
+import api, { API_BASE_URL } from "../utils/api";
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
@@ -48,7 +49,7 @@ const Dashboard = () => {
   const initials = user?.name
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "U";
-  const avatarUrl = user?.avatar ? `http://localhost:5000${user.avatar}` : null;
+  const avatarUrl = user?.avatar ? `${API_BASE_URL}${user.avatar}` : null;
 
   const joinDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString("en-US", {
