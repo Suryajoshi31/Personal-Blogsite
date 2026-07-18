@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { API_BASE_URL } from "../utils/api";
 import api, { API_BASE_URL } from "../utils/api";
 
 const Dashboard = () => {

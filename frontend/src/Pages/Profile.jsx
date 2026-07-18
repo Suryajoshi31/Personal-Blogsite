@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import BlogCard from "../Components/BlogCard";
 import { useAuth } from "../context/AuthContext";
-import { API_BASE_URL } from "../utils/api";
 import api, { API_BASE_URL } from "../utils/api";
 
 const CATEGORIES = ["Technology", "Lifestyle", "Travel", "Health", "Sports", "Politics"];

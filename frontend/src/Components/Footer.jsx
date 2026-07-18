@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <footer className="bg-white text-black mt-16 py-12">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 ">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 ">
         
         {/* Brand Section */}
         <div className="col-span-1 md:col-span-1">
@@ -50,15 +50,30 @@ const Footer = () => {
           </ul>
         </div>
 
+         <div>
+          <h3 className="text-lg font-semibold text-black mb-4">Connect</h3>
+          <ul className="space-y-2">
+            <li><Link to="https://www.facebook.com/herowalasurya.bhai/" className="text-black hover:text-amber-600 transition duration-200 text-sm">Facebook</Link></li>
+            <li><Link to="https://www.instagram.com/surya_joshi25/?hl=en" className="text-black hover:text-amber-700 transition duration-200 text-sm">Instagram</Link></li>
+            <li><Link to="https://www.linkedin.com/in/surya-joshi-b279b8283/" className="text-black hover:text-amber-700 transition duration-200 text-sm">Linkedin</Link></li>
+            <li><Link to="https://www.linkedin.com/in/surya-joshi-b279b8283/" className="text-black hover:text-amber-700 transition duration-200 text-sm">Youtube</Link></li>
+          </ul>
+        </div>
+
        
 
       </div>
 
-      {/* Copyright */}
-      <div className="mt-12 pt-8 border-t border-amber-800 text-center">
+      {/* Copyright & Legal */}
+      <div className="mt-12 pt-8 border-t border-amber-800 text-center flex flex-col items-center gap-2">
         <p className="text-black text-sm">
           &copy; {new Date().getFullYear()} BlogSite. All rights reserved.
         </p>
+        <div className="flex gap-4 text-sm font-normal ">
+          <Link to="/privacy-policy" className="hover:text-amber-700 transition duration-200">Privacy Policy</Link>
+          <span>|</span>
+          <Link to="/terms" className="hover:text-amber-700 transition duration-200">Terms of Service</Link>
+        </div>
       </div>
     </footer>
   );

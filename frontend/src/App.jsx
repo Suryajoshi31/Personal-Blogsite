@@ -13,6 +13,8 @@ import Signup from "./Pages/Signup";
 import Dashboard from "./Pages/Dashboard";
 import Contact from "./Pages/Contact";
 import BlogDetails from "./Pages/BlogDetails";
+import PrivacyPolicy from "./Pages/PrivacyPolicy";
+import Terms from "./Pages/Terms";
 
 function App() {
   return (
@@ -31,6 +33,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
 
             {/* Protected routes */}
             <Route
